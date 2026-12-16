@@ -1,17 +1,11 @@
-/* This static reference never sends requests. Keep the executable UI on Gateway. */
-.swagger-ui .scheme-container, .swagger-ui .authorization__btn,
+/* В статическом справочнике запросы не выполняются. */
+.swagger-ui .scheme-container,
+.swagger-ui .authorization__btn,
 .swagger-ui .info .description { display: none; }
-.swagger-ui .info { margin: 1.5rem 0 1rem; }
-.swagger-ui .info .title { color: #154e43; font-size: 1.55rem; }
-.swagger-ui .wrapper { padding-inline: .5rem; }
-.swagger-ui .opblock-tag { flex-wrap: wrap; font-size: 1.15rem; }
-.swagger-ui .filter .operation-filter-input { border: 1px solid #b2c7c0; border-radius: .4rem; }
+.swagger-ui .info { margin: 1rem 0; }
 .swagger-ui .opblock .opblock-summary-path { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 38rem) {
-  .swagger-ui .wrapper { padding-inline: 0; }
-  .swagger-ui .opblock .opblock-summary-control { flex-wrap: wrap; gap: .35rem; }
-  .swagger-ui .opblock .opblock-summary-method { min-width: 4rem; }
-  .swagger-ui .opblock .opblock-summary-path { font-size: .77rem; max-width: 100%; }
-  .swagger-ui .opblock .opblock-summary-description { flex-basis: 100%; padding: .3rem; }
+  .swagger-ui .opblock .opblock-summary-control { flex-wrap: wrap; }
+  .swagger-ui .opblock .opblock-summary-description { flex-basis: 100%; }
   .swagger-ui .opblock-body { overflow-x: auto; }
 }

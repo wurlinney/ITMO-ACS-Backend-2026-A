@@ -6,17 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Микросервисы, API и эксплуатация кулинарной платформы RecipeHub">
-      
       
       
         <link rel="canonical" href="https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/guides/deployment/">
       
       
-        <link rel="prev" href="../local-setup/">
+        <link rel="prev" href="../../postman/">
       
-      
-        <link rel="next" href="../monitoring/">
       
       
         
@@ -27,15 +23,12 @@
     
     
       
-        <title>Облачный деплой - RecipeHub</title>
+        <title>Деплой и мониторинг - RecipeHub</title>
       
     
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
-        
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
-      
       
 
 
@@ -46,8 +39,6 @@
     
       
     
-    
-      <link rel="stylesheet" href="../../stylesheets/recipehub.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -58,12 +49,7 @@
   </head>
   
   
-    
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+    <body dir="ltr">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -84,12 +70,14 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
     <a href="../.." title="RecipeHub" class="md-header__button md-logo" aria-label="RecipeHub" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 1.5a3.35 3.35 0 0 0 0 6.7h1.53c.39 0 .76.1 1.08.3h2.02c-.58-1.05-1.77-1.75-3.1-1.75H8c-1 0-1.85-.98-1.85-2S7 3 8 3zm4.85.5c0 1-.85 1.85-1.85 1.85v1.5c1.92 0 3.5 1.35 3.89 3.15h1.53a5.54 5.54 0 0 0-3.07-4.12c.62-.61 1-1.45 1-2.38zM3 10v2h2v7a2 2 0 0 0 2 2h10c1.11 0 2-.89 2-2v-7h2v-2zm4 2h10v7H7z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -106,15 +94,15 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Облачный деплой
+              Деплой и мониторинг
             
           </span>
         </div>
       </div>
     </div>
     
-      
     
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
@@ -168,115 +156,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Обзор
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../architecture/overview/" class="md-tabs__link">
-          
-  
-  
-  Архитектура
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../api/overview/" class="md-tabs__link">
-          
-  
-  
-  HTTP API
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../postman/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Postman
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../local-setup/" class="md-tabs__link">
-          
-  
-  
-  Руководства
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -290,15 +169,15 @@
                     
 
 
+
   
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Навигация" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="RecipeHub" class="md-nav__button md-logo" aria-label="RecipeHub" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 1.5a3.35 3.35 0 0 0 0 6.7h1.53c.39 0 .76.1 1.08.3h2.02c-.58-1.05-1.77-1.75-3.1-1.75H8c-1 0-1.85-.98-1.85-2S7 3 8 3zm4.85.5c0 1-.85 1.85-1.85 1.85v1.5c1.92 0 3.5 1.35 3.89 3.15h1.53a5.54 5.54 0 0 0-3.07-4.12c.62-.61 1-1.45 1-2.38zM3 10v2h2v7a2 2 0 0 0 2 2h10c1.11 0 2-.89 2-2v-7h2v-2zm4 2h10v7H7z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     RecipeHub
@@ -320,7 +199,7 @@
   <span class="md-ellipsis">
     
   
-    Обзор
+    Главная
   
 
     
@@ -335,56 +214,6 @@
     
       
       
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Архитектура
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Архитектура
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
   
   
   
@@ -397,7 +226,7 @@
   <span class="md-ellipsis">
     
   
-    Карта сервисов
+    Архитектура
   
 
     
@@ -409,10 +238,9 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
@@ -437,123 +265,9 @@
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../architecture/messaging/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    События RabbitMQ
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HTTP API
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    HTTP API
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/overview/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Правила API
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
   
@@ -566,7 +280,7 @@
   <span class="md-ellipsis">
     
   
-    Gateway
+    API
   
 
     
@@ -575,154 +289,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Identity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/catalog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/recipe/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Recipe
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/blog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Blog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/engagement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Engagement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -762,89 +328,6 @@
   
   
   
-    
-    
-    
-    
-      
-        
-        
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Руководства
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Руководства
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../local-setup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Локальный запуск
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
     <li class="md-nav__item md-nav__item--active">
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
@@ -860,7 +343,7 @@
   <span class="md-ellipsis">
     
   
-    Облачный деплой
+    Деплой и мониторинг
   
 
     
@@ -878,7 +361,7 @@
   <span class="md-ellipsis">
     
   
-    Облачный деплой
+    Деплой и мониторинг
   
 
     
@@ -904,43 +387,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#helm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Что создаёт Helm
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Установка на подготовленный стенд ЛР7
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cicd-8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Обновление через CI/CD в ДЗ8
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Проверка после релиза
+        Деплой
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Мониторинг
       
     </span>
   </a>
@@ -950,70 +411,6 @@
     </ul>
   
 </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../monitoring/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Мониторинг
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../documentation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Сборка документации
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -1026,76 +423,6 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Содержание
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#helm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Что создаёт Helm
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Установка на подготовленный стенд ЛР7
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cicd-8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Обновление через CI/CD в ДЗ8
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Проверка после релиза
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
@@ -1106,41 +433,24 @@
 
 
 
-<h1 id="_1">Облачный деплой</h1>
-<p>В лабораторной работе 7 приложение устанавливается в K3s как Helm-релиз <code>recipehub</code> в пространстве имён <code>recipehub-lab7</code>. Для автоматических обновлений ДЗ8 используется отдельное пространство <code>recipehub-hw8</code>. Оба варианта опираются на чарт <code>labs/lab7/chart</code>.</p>
-<h2 id="helm">Что создаёт Helm</h2>
-<ul>
-<li>Шесть Deployment для Gateway и сервисов. Пробы запуска, готовности и работоспособности обращаются к <code>/healthz</code>.</li>
-<li>Два StatefulSet для PostgreSQL и RabbitMQ. По умолчанию для данных запрашивается 5 и 2 ГиБ соответственно.</li>
-<li>Сервисы Kubernetes для внутреннего доступа. Ingress класса <code>traefik</code> направляет путь <code>/</code> на Gateway. Для TLS задаются <code>ingress.host</code> и <code>ingress.tlsSecret</code>.</li>
-</ul>
-<h2 id="7">Установка на подготовленный стенд ЛР7</h2>
-<p>Нужны Bash, kubectl, Helm, OpenSSL, рабочий контекст K3s и доступные узлу образы <code>recipehub-&lt;имя сервиса&gt;</code> с одним тегом. Задайте <code>KUBE_CONTEXT</code> и <code>IMAGE_TAG</code> для своего стенда. Из каталога <code>БР1.2/Гайдук Алина</code> выполните предварительную проверку.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>config<span class="w"> </span>get-contexts
-helm<span class="w"> </span>lint<span class="w"> </span>--strict<span class="w"> </span>labs/lab7/chart
-helm<span class="w"> </span>template<span class="w"> </span>recipehub<span class="w"> </span>labs/lab7/chart<span class="w"> </span>--namespace<span class="w"> </span>recipehub-lab7<span class="w"> </span>--set-string<span class="w"> </span><span class="s2">"imageTag=</span><span class="nv">$IMAGE_TAG</span><span class="s2">"</span>
-</code></pre></div>
-<p>После проверки выбранного контекста и образов установите приложение. Скрипт создаёт пространство имён и Secret <code>recipehub-runtime</code> при их отсутствии, затем выполняет <code>helm upgrade --install</code> и ждёт готовности до семи минут.</p>
+<h1 id="_1">Деплой и мониторинг</h1>
+<h2 id="_2">Деплой</h2>
+<p>В облаке RecipeHub работает в кластере K3s. Приложение устанавливается через Helm. Ingress направляет внешние запросы в Gateway.</p>
+<p>Для установки на подготовленный кластер ЛР7 нужны контекст kubectl и загруженные образы приложения с общим тегом. Запуск выполняется из каталога <code>БР1.2/Гайдук Алина</code>.</p>
 <div class="highlight"><pre><span></span><code>bash<span class="w"> </span>labs/lab7/deploy.sh<span class="w"> </span><span class="s2">"</span><span class="nv">$KUBE_CONTEXT</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$IMAGE_TAG</span><span class="s2">"</span>
-kubectl<span class="w"> </span>--context<span class="w"> </span><span class="s2">"</span><span class="nv">$KUBE_CONTEXT</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span>recipehub-lab7<span class="w"> </span>get<span class="w"> </span>pods,svc,ingress,pvc
-helm<span class="w"> </span>--kube-context<span class="w"> </span><span class="s2">"</span><span class="nv">$KUBE_CONTEXT</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span>recipehub-lab7<span class="w"> </span><span class="nb">history</span><span class="w"> </span>recipehub
+kubectl<span class="w"> </span>--context<span class="w"> </span><span class="s2">"</span><span class="nv">$KUBE_CONTEXT</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span>recipehub-lab7<span class="w"> </span>get<span class="w"> </span>pods
 </code></pre></div>
-<h2 id="cicd-8">Обновление через CI/CD в ДЗ8</h2>
-<p>Workflow <code>.github/workflows/recipehub-cloud.yml</code> обрабатывает изменения приложения, чарта и сценариев ДЗ8 в ветке <code>hw8</code>. Для первой установки служит <code>homeworks/hw8/cloud/baseline.sh</code>. Последующие обновления ожидают уже установленный релиз и настроенное окружение GitHub <code>recipehub-cloud</code>.</p>
-<ol>
-<li>Pipeline получает исходный коммит и ревизию установленного релиза. Скрипт <code>changed_services.py</code> выбирает сервисы для пересборки.</li>
-<li>Запускаются проверки Go, Docker Compose, Helm и Python. Сборка формирует образы выбранных сервисов. Newman проверяет стенд Compose коллекцией ЛР4.</li>
-<li>После проверок GitHub Actions публикует образы в Yandex Container Registry через OIDC. Для развёртывания используются ссылки с digest.</li>
-<li><code>cloud/deploy.sh</code> обновляет существующий релиз и вызывает <code>cloud/verify.sh</code>. Если состав релиза не изменился, выполняется только проверка.</li>
-<li>Если обновление или проверка завершились ошибкой, запускается попытка отката до предыдущей ревизии. Вывод Helm history помогает проверить результат независимо от статуса задания.</li>
-</ol>
-<h2 id="_2">Проверка после релиза</h2>
-<p>Задайте <code>APP_BASE_URL</code> равным адресу Ingress без завершающего слеша. Используйте адрес текущего стенда, поскольку после пересоздания ВМ IP может поменяться.</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fsS<span class="w"> </span><span class="s2">"</span><span class="nv">$APP_BASE_URL</span><span class="s2">/healthz"</span>
-curl<span class="w"> </span>-fsS<span class="w"> </span><span class="s2">"</span><span class="nv">$APP_BASE_URL</span><span class="s2">/api/v1/dish-types"</span>
+<p>В ДЗ8 обновления автоматизированы через GitHub Actions. После тестов образы публикуются в Yandex Container Registry, а Helm обновляет сервисы. После деплоя проверяются <code>/healthz</code> и <code>/api/v1/dish-types</code>.</p>
+<h2 id="_3">Мониторинг</h2>
+<ul>
+<li>Prometheus собирает метрики. Blackbox Exporter проверяет <code>/healthz</code> каждые 15 секунд.</li>
+<li>Alloy отправляет логи в Loki.</li>
+<li>Grafana показывает метрики и логи.</li>
+</ul>
+<p>Чтобы проверить доступность сервисов, в Grafana откройте <strong>Explore</strong>, выберите Prometheus и выполните запрос.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">recipehub_service_availability</span>
 </code></pre></div>
-<p>Ожидаются <code>service = gateway</code>, <code>status = ok</code> и непустой список типов блюд. В версии Gateway с документацией откройте <code>/api-docs</code> и проверьте доступность <code>/openapi.yaml</code>. Для дальнейших тестов укажите тот же адрес в <code>baseUrl</code> <a href="../../postman/">облачного окружения Postman</a>.</p>
-<p><a href="../monitoring/">Подключить мониторинг</a></p>
+<p>Значение <code>1</code> означает, что сервис отвечает, <code>0</code> — проверка не прошла, <code>-1</code> — нет результата проверки.</p>
 
 
 
@@ -1161,55 +471,9 @@ curl<span class="w"> </span>-fsS<span class="w"> </span><span class="s2">"</span
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
-        
-          
-          <a href="../local-setup/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Локальный запуск">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Назад
-              </span>
-              <div class="md-ellipsis">
-                Локальный запуск
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../monitoring/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Мониторинг">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Вперед
-              </span>
-              <div class="md-ellipsis">
-                Мониторинг
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -1236,7 +500,7 @@ curl<span class="w"> </span>-fsS<span class="w"> </span><span class="s2">"</span
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

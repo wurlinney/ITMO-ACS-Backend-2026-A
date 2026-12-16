@@ -9,39 +9,11 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/api/blog/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/api/catalog/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/api/engagement/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
          <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/api/gateway/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/api/identity/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/api/overview/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/api/recipe/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
          <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/architecture/database/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/architecture/messaging/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -50,18 +22,6 @@
     </url>
     <url>
          <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/guides/deployment/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/guides/documentation/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/guides/local-setup/</loc>
-         <lastmod>2026-12-16</lastmod>
-    </url>
-    <url>
-         <loc>https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/guides/monitoring/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
 </urlset>

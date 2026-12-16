@@ -17,7 +17,21 @@
   <script>
     window.onload = function () {
       
-        var url = "../specs/openapi.yaml";
+        var urls = [
+        
+          {url:"../specs/openapi.yaml", name:"Gateway"},
+        
+          {url:"../specs/services/identity.yaml", name:"Identity"},
+        
+          {url:"../specs/services/catalog.yaml", name:"Catalog"},
+        
+          {url:"../specs/services/recipe.yaml", name:"Recipe"},
+        
+          {url:"../specs/services/blog.yaml", name:"Blog"},
+        
+          {url:"../specs/services/engagement.yaml", name:"Engagement"},
+        
+        ];
         
       
       window.ui = SwaggerUIBundle({
@@ -28,7 +42,8 @@
           SwaggerUIStandalonePreset
         ],
         
-        url,
+        urls,
+        layout: "StandaloneLayout",
         
         
         "oauth2RedirectUrl": new URL("../../assets/swagger-ui/oauth2-redirect.html",window.location.href).href,
@@ -36,7 +51,7 @@
         "validatorUrl": "none",
         
     "docExpansion": "list",
-    "filter": true,
+    "filter": false,
     "tryItOutEnabled": false,
     "supportedSubmitMethods": [],
     "validatorUrl": "none",
@@ -67,7 +82,7 @@
     }
 
     const resize_ob = new ResizeObserver(function(entries) {
-      parent.update_swagger_ui_iframe_height("49206320");
+      parent.update_swagger_ui_iframe_height("b892721c");
     });
 
     // start observing for resizing

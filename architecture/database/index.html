@@ -6,8 +6,6 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Микросервисы, API и эксплуатация кулинарной платформы RecipeHub">
-      
       
       
         <link rel="canonical" href="https://wurlinney.github.io/ITMO-ACS-Backend-2026-A/architecture/database/">
@@ -16,7 +14,7 @@
         <link rel="prev" href="../overview/">
       
       
-        <link rel="next" href="../messaging/">
+        <link rel="next" href="../../api/gateway/">
       
       
         
@@ -33,9 +31,6 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
-        
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
-      
       
 
 
@@ -46,8 +41,6 @@
     
       
     
-    
-      <link rel="stylesheet" href="../../stylesheets/recipehub.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -58,12 +51,7 @@
   </head>
   
   
-    
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+    <body dir="ltr">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -84,12 +72,14 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
     <a href="../.." title="RecipeHub" class="md-header__button md-logo" aria-label="RecipeHub" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 1.5a3.35 3.35 0 0 0 0 6.7h1.53c.39 0 .76.1 1.08.3h2.02c-.58-1.05-1.77-1.75-3.1-1.75H8c-1 0-1.85-.98-1.85-2S7 3 8 3zm4.85.5c0 1-.85 1.85-1.85 1.85v1.5c1.92 0 3.5 1.35 3.89 3.15h1.53a5.54 5.54 0 0 0-3.07-4.12c.62-.61 1-1.45 1-2.38zM3 10v2h2v7a2 2 0 0 0 2 2h10c1.11 0 2-.89 2-2v-7h2v-2zm4 2h10v7H7z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -113,8 +103,8 @@
       </div>
     </div>
     
-      
     
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
@@ -168,115 +158,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Обзор
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../overview/" class="md-tabs__link">
-          
-  
-  
-  Архитектура
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../api/overview/" class="md-tabs__link">
-          
-  
-  
-  HTTP API
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../postman/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Postman
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/local-setup/" class="md-tabs__link">
-          
-  
-  
-  Руководства
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -290,15 +171,15 @@
                     
 
 
+
   
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Навигация" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="RecipeHub" class="md-nav__button md-logo" aria-label="RecipeHub" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 1.5a3.35 3.35 0 0 0 0 6.7h1.53c.39 0 .76.1 1.08.3h2.02c-.58-1.05-1.77-1.75-3.1-1.75H8c-1 0-1.85-.98-1.85-2S7 3 8 3zm4.85.5c0 1-.85 1.85-1.85 1.85v1.5c1.92 0 3.5 1.35 3.89 3.15h1.53a5.54 5.54 0 0 0-3.07-4.12c.62-.61 1-1.45 1-2.38zM3 10v2h2v7a2 2 0 0 0 2 2h10c1.11 0 2-.89 2-2v-7h2v-2zm4 2h10v7H7z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     RecipeHub
@@ -320,7 +201,7 @@
   <span class="md-ellipsis">
     
   
-    Обзор
+    Главная
   
 
     
@@ -335,61 +216,6 @@
     
       
       
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Архитектура
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Архитектура
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
   
   
   
@@ -402,7 +228,7 @@
   <span class="md-ellipsis">
     
   
-    Карта сервисов
+    Архитектура
   
 
     
@@ -414,10 +240,9 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
     
@@ -483,54 +308,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#identity-recipehub_identity" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Identity · recipehub_identity
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#catalog-recipehub_catalog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Catalog · recipehub_catalog
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#recipe-recipehub_recipe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recipe · recipehub_recipe
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#blog-recipehub_blog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Blog · recipehub_blog
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#engagement-recipehub_engagement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Engagement · recipehub_engagement
+        Связи между данными
       
     </span>
   </a>
@@ -544,123 +325,9 @@
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../messaging/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    События RabbitMQ
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HTTP API
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    HTTP API
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/overview/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Правила API
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
   
@@ -673,7 +340,7 @@
   <span class="md-ellipsis">
     
   
-    Gateway
+    API
   
 
     
@@ -682,154 +349,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/identity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Identity
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/catalog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/recipe/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Recipe
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/blog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Blog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/engagement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Engagement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -867,84 +386,6 @@
   
   
   
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Руководства
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Руководства
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/local-setup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Локальный запуск
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
       <a href="../../guides/deployment/" class="md-nav__link">
         
@@ -953,7 +394,7 @@
   <span class="md-ellipsis">
     
   
-    Облачный деплой
+    Деплой и мониторинг
   
 
     
@@ -962,70 +403,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/monitoring/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Мониторинг
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/documentation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Сборка документации
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -1036,87 +413,6 @@
                 </div>
               </div>
             
-            
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Содержание
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#identity-recipehub_identity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Identity · recipehub_identity
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#catalog-recipehub_catalog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Catalog · recipehub_catalog
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#recipe-recipehub_recipe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recipe · recipehub_recipe
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#blog-recipehub_blog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Blog · recipehub_blog
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#engagement-recipehub_engagement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Engagement · recipehub_engagement
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
             
           
           
@@ -1129,158 +425,48 @@
 
 
 <h1 id="_1">Базы данных</h1>
-<p>Один экземпляр PostgreSQL 16 обслуживает пять отдельных баз. При первом запуске Compose их создаёт <code>docker/postgres/init-multiple-databases.sql</code>. Затем каждый сервис вызывает GORM <code>AutoMigrate</code> для своих таблиц. Gateway свою базу не использует.</p>
-<p>Схемы показывают ключевые поля и логические связи. <code>PK</code> обозначает первичный ключ, <code>UK</code> — уникальное поле. Ссылки между базами хранятся как ID и проверяются по <a href="../overview/">внутреннему HTTP API</a>. Линии на диаграммах показывают связи объектов на уровне приложения.</p>
-<h2 id="identity-recipehub_identity">Identity · <code>recipehub_identity</code></h2>
-<div class="diagram">
+<p>У каждого сервиса своя база PostgreSQL. Таблицы создаются при запуске с помощью GORM.</p>
+<table>
+<thead>
+<tr>
+<th>База</th>
+<th>Основные таблицы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recipehub_identity</code></td>
+<td><code>users</code>, <code>refresh_tokens</code>, <code>follows</code></td>
+</tr>
+<tr>
+<td><code>recipehub_catalog</code></td>
+<td><code>ingredients</code>, <code>tags</code>, <code>dish_types</code>, <code>difficulties</code>, <code>measurement_units</code></td>
+</tr>
+<tr>
+<td><code>recipehub_recipe</code></td>
+<td><code>recipes</code>, <code>recipe_steps</code>, <code>recipe_ingredients</code>, <code>recipe_tags</code></td>
+</tr>
+<tr>
+<td><code>recipehub_blog</code></td>
+<td><code>posts</code>, <code>post_engagement_stats</code></td>
+</tr>
+<tr>
+<td><code>recipehub_engagement</code></td>
+<td><code>comments</code>, <code>recipe_likes</code>, <code>post_likes</code>, <code>saved_recipes</code>, <code>outbox_events</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">Связи между данными</h2>
+<p>У рецепта один автор и несколько шагов приготовления. Пользователь может сохранить много рецептов. Один рецепт могут сохранить разные пользователи.</p>
 <pre class="mermaid"><code>erDiagram
-    users ||--o{ refresh_tokens : "обновляет сессию"
-    users ||--o{ follows : "подписывается"
-    users ||--o{ follows : "принимает подписки"
-    users {
-        bigint id PK
-        string email UK
-        string username UK
-        string password_hash
-        string display_name
-    }
-    refresh_tokens {
-        bigint id PK
-        bigint user_id
-        string token_hash UK
-        timestamp expires_at
-    }
-    follows {
-        bigint follower_id PK
-        bigint following_id PK
-        timestamp created_at
-    }</code></pre>
-</div>
-<p>В <code>follows</code> пара ключей направленная. Строка <code>(7, 12)</code> означает, что пользователь 7 подписан на пользователя 12. При обновлении сессии клиент сохраняет новую пару токенов.</p>
-<h2 id="catalog-recipehub_catalog">Catalog · <code>recipehub_catalog</code></h2>
-<p>Справочники независимы друг от друга. Названия ингредиентов уникальны в пределах таблицы. Recipe хранит выбранные идентификаторы и проверяет их одним запросом <code>POST /internal/v1/catalog/validate-ids</code>.</p>
-<div class="diagram">
-<pre class="mermaid"><code>erDiagram
-    dish_types {
-        bigint id PK
-        string name UK
-    }
-    difficulties {
-        bigint id PK
-        string name
-    }
-    tags {
-        bigint id PK
-        string name UK
-    }</code></pre>
-<pre class="mermaid"><code>erDiagram
-    ingredients {
-        bigint id PK
-        string name UK
-    }
-    measurement_units {
-        bigint id PK
-        string name
-        string short_name
-    }</code></pre>
-</div>
-<h2 id="recipe-recipehub_recipe">Recipe · <code>recipehub_recipe</code></h2>
-<div class="diagram">
-<pre class="mermaid"><code>erDiagram
-    direction LR
+    users ||--o{ recipes : "пишет"
+    users ||--o{ posts : "публикует"
+    users ||--o{ saved_recipes : "сохраняет"
+    recipes ||--o{ saved_recipes : "в подборках"
     recipes ||--o{ recipe_steps : "шаги"
     recipes ||--o{ recipe_ingredients : "состав"
-    recipes ||--o{ recipe_tags : "метки"
-    recipes ||--o| recipe_engagement_stats : "счётчики"
-    recipes {
-        bigint id PK
-        bigint author_id
-        string title
-        bigint dish_type_id
-        bigint difficulty_id
-    }
-    recipe_steps {
-        bigint id PK
-        bigint recipe_id
-        int step_number
-        text description
-    }
-    recipe_ingredients {
-        bigint id PK
-        bigint recipe_id
-        bigint ingredient_id
-        float quantity
-        bigint unit_id
-    }
-    recipe_tags {
-        bigint recipe_id PK
-        bigint tag_id PK
-    }
-    recipe_engagement_stats {
-        bigint recipe_id PK
-        bigint likes_count
-        bigint comments_count
-    }</code></pre>
-</div>
-<p><code>author_id</code> указывает на Identity. Тип блюда, сложность, теги и состав ссылаются на Catalog. Идентификаторы обработанных событий сервис хранит в собственной таблице <code>processed_events</code> с той же структурой, что у Blog.</p>
-<h2 id="blog-recipehub_blog">Blog · <code>recipehub_blog</code></h2>
-<div class="diagram">
-<pre class="mermaid"><code>erDiagram
-    posts ||--o| post_engagement_stats : "счётчики"
-    posts {
-        bigint id PK
-        bigint author_id
-        string title
-        text content
-    }
-    post_engagement_stats {
-        bigint post_id PK
-        bigint likes_count
-        bigint comments_count
-    }
-    processed_events {
-        string event_id PK
-        string event_type
-        timestamp created_at
-    }</code></pre>
-</div>
-<p>У каждого потребителя своя история <code>processed_events</code>. Blog меняет счётчики только для событий постов.</p>
-<h2 id="engagement-recipehub_engagement">Engagement · <code>recipehub_engagement</code></h2>
-<div class="diagram">
-<pre class="mermaid"><code>erDiagram
-    comments o|--o{ comments : "ответы"
-    comments {
-        bigint id PK
-        bigint author_id
-        string target_type
-        bigint target_id
-        bigint parent_comment_id
-        text content
-    }
-    outbox_events {
-        string event_id PK
-        string event_type
-        jsonb payload
-        timestamp occurred_at
-        timestamp published_at
-        int attempts
-    }</code></pre>
-<pre class="mermaid"><code>erDiagram
-    recipe_likes {
-        bigint user_id PK
-        bigint recipe_id PK
-    }
-    post_likes {
-        bigint user_id PK
-        bigint post_id PK
-    }
-    saved_recipes {
-        bigint user_id PK
-        bigint recipe_id PK
-    }</code></pre>
-</div>
-<p>Для комментария цель определяется парой <code>target_type</code> и <code>target_id</code>. Родитель ответа должен относиться к той же публикации. Составные ключи лайков и сохранений исключают вторую запись от того же пользователя для той же цели.</p>
-<p><a href="../messaging/">Как outbox доставляет события в Recipe и Blog</a></p>
+    ingredients ||--o{ recipe_ingredients : "входит"</code></pre>
+<p>На схеме показаны логические связи. Например, в <code>recipes.author_id</code> хранится ID автора. За данными его профиля Recipe обращается к Identity по HTTP.</p>
 
 
 
@@ -1301,55 +487,9 @@
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
-        
-          
-          <a href="../overview/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Карта сервисов">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Назад
-              </span>
-              <div class="md-ellipsis">
-                Карта сервисов
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../messaging/" class="md-footer__link md-footer__link--next" aria-label="Вперед: События RabbitMQ">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Вперед
-              </span>
-              <div class="md-ellipsis">
-                События RabbitMQ
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -1376,7 +516,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
